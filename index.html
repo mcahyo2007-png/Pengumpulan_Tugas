@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drive Tugas — Pengumpulan Tugas</title>
+
+  <style>
+    /* ========== Variabel & reset ========== */
+    :root {
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --ink: #172033;
+      --muted: #718096;
+      --line: #e8edf5;
+      --bg: #f5f7fb;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    /* ========== Header ========== */
+    header {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 28px;
+      background: white;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3b82f6, var(--blue-dark));
+      color: white;
+      font-size: 22px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 19px;
+    }
+
+    .brand small {
+      display: block;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    /* ========== Layout utama ========== */
+    main {
+      max-width: 1180px;
+      margin: auto;
+      padding: 30px 22px;
+    }
+
+    .welcome {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 7px;
+      font-size: 26px;
+    }
+
+    .welcome p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .date {
+      padding: 10px 13px;
+      font-size: 12px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+
+    /* ========== Statistik ========== */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat,
+    .panel {
+      padding: 19px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .ico {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      font-size: 20px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 22px;
+    }
+
+    .stat small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ========== Panel ========== */
+    .panel { margin-bottom: 18px; }
+
+    .panel h2 {
+      margin: 0 0 7px;
+      font-size: 15px;
+    }
+
+    .sub {
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ========== Area unggah ========== */
+    .drop {
+      padding: 25px;
+      text-align: center;
+      cursor: pointer;
+      background: #f8faff;
+      border: 2px dashed #b9c9e4;
+      border-radius: 12px;
+    }
+
+    .drop.drag {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    .drop .cloud { font-size: 30px; }
+    .drop b { font-size: 13px; }
+
+    .drop p {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ========== Tombol ========== */
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 700;
+    }
+
+    .primary  { background: var(--blue); color: white; }
+    .send     { background: #0f172a; color: white; }
+    .download { background: var(--blue-soft); color: var(--blue-dark); }
+    .delete   { background: var(--danger-soft); color: var(--danger); margin-left: 5px; }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* ========== Form ========== */
+    .fields {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr auto;
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 11px;
+      font-size: 12px;
+      background: white;
+      border: 1px solid #dce3ed;
+      border-radius: 8px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .toolbar input { flex: 1; }
+    .toolbar select { width: auto; }
+
+    /* ========== Tabel ========== */
+    .tablewrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 13px 9px;
+      text-align: left;
+      font-size: 12px;
+      border-bottom: 1px solid #edf0f5;
+    }
+
+    th {
+      font-size: 10px;
+      color: #94a3b8;
+    }
+
+    td { color: #526176; }
+
+    .filename {
+      font-weight: bold;
+      color: #263449;
+    }
+
+    .filesub {
+      margin-top: 4px;
+      font-size: 10px;
+      color: #94a3b8;
+    }
+
+    .tag {
+      padding: 5px 9px;
+      font-size: 10px;
+      background: #f1f5f9;
+      border-radius: 20px;
+    }
+
+    .empty {
+      padding: 35px;
+      text-align: center;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    /* ========== Toast & footer ========== */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: none;
+      padding: 13px 18px;
+      font-size: 12px;
+      color: white;
+      background: var(--ink);
+      border-radius: 9px;
+    }
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      font-size: 11px;
+      color: #9aa5b5;
+    }
+
+    /* ========== Responsif ========== */
+    @media (max-width: 760px) {
+      header { padding: 0 15px; }
+      main { padding: 20px 13px; }
+
+      .welcome { display: block; }
+      .date { display: inline-block; margin-top: 12px; }
+
+      .stats,
+      .fields { grid-template-columns: 1fr; }
+
+      .toolbar { flex-wrap: wrap; }
+      .toolbar input,
+      .toolbar select { flex-basis: 100%; width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo" aria-hidden="true">▤</div>
+    <div class="brand">
+      Drive Tugas
+      <small>Ruang pengumpulan akademik</small>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sambutan -->
+    <div class="welcome">
+      <div>
+        <h1>Selamat datang di Drive Tugas 👋</h1>
+        <p>Kelola dan kumpulkan tugas kuliah dengan mudah dalam satu ruang digital.</p>
+      </div>
+      <div class="date" id="today"></div>
+    </div>
+
+    <!-- Statistik -->
+    <section class="stats">
+      <div class="stat">
+        <div class="ico" aria-hidden="true">📁</div>
+        <div><strong id="total">0</strong><small>Total file terkumpul</small></div>
+      </div>
+      <div class="stat">
+        <div class="ico" aria-hidden="true">📚</div>
+        <div><strong id="subjects">0</strong><small>Mata kuliah</small></div>
+      </div>
+      <div class="stat">
+        <div class="ico" aria-hidden="true">⬆️</div>
+        <div><strong id="size">0 B</strong><small>Total ukuran file</small></div>
+      </div>
+    </section>
+
+    <!-- Form pengumpulan -->
+    <section class="panel">
+      <h2>⬆️ Kumpulkan tugas</h2>
+      <div class="sub">Pilih file dan lengkapi informasi sebelum menyimpan.</div>
+
+      <div class="drop" id="drop">
+        <div class="cloud" aria-hidden="true">☁️</div>
+        <b id="filelabel">Tarik file ke sini atau klik untuk memilih</b>
+        <p>PDF, Word, Excel, PowerPoint, JPG, PNG, dan file lainnya</p>
+        <button class="primary" type="button" id="choose">Pilih file</button>
+      </div>
+      <input id="file" type="file" hidden>
+
+      <div class="fields">
+        <input id="title" placeholder="Nama tugas / judul file" aria-label="Nama tugas">
+        <input id="student" placeholder="Nama mahasiswa" aria-label="Nama mahasiswa">
+        <input id="subject" placeholder="Mata kuliah" aria-label="Mata kuliah">
+        <button class="send" type="button" id="send">Simpan tugas ↑</button>
+      </div>
+    </section>
+
+    <!-- Daftar file -->
+    <section class="panel">
+      <h2>📂 File terkumpul</h2>
+      <div class="sub">File disimpan pada browser/perangkat ini.</div>
+
+      <div class="toolbar">
+        <input id="search" placeholder="Cari nama file, mahasiswa, atau mata kuliah..." aria-label="Cari tugas">
+        <select id="filter" aria-label="Filter mata kuliah">
+          <option value="">Semua mata kuliah</option>
+        </select>
+      </div>
+
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>NAMA FILE</th>
+              <th>MATA KULIAH</th>
+              <th>DIKUMPULKAN OLEH</th>
+              <th>UKURAN</th>
+              <th>AKSI</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="empty" id="empty">Belum ada tugas yang disimpan.</div>
+      </div>
+    </section>
+
+    <footer>© 2026 Drive Tugas · Versi offline untuk dijalankan di komputer</footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    'use strict';
+
+    // ========== Konfigurasi & state ==========
+    const DB_NAME = 'DriveTugasLocalDB';
+    const STORE = 'files';
+    const DEFAULT_LABEL = 'Tarik file ke sini atau klik untuk memilih';
+
+    let db;
+    let selected = null;
+    let tasks = [];
+
+    const $ = id => document.getElementById(id);
+
+    // ========== Utilitas ==========
+    function toast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+
+    function fmtSize(n) {
+      if (n < 1024) return n + ' B';
+      if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+      return (n / 1048576).toFixed(2) + ' MB';
+    }
+
+    function esc(s) {
+      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+      return String(s ?? '').replace(/[&<>"']/g, c => map[c]);
+    }
+
+    const stripExt = name => name.replace(/\.[^.]+$/, '');
+
+    // ========== IndexedDB ==========
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains(STORE)) {
+            req.result.createObjectStore(STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function store(mode) {
+      return db.transaction(STORE, mode).objectStore(STORE);
+    }
+
+    function request(req) {
+      return new Promise((resolve, reject) => {
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function allFiles() {
+      const list = await request(store('readonly').getAll());
+      return list.sort((a, b) => b.created - a.created);
+    }
+
+    // ========== Tampilan ==========
+    async function refresh() {
+      tasks = await allFiles();
+
+      const subjects = [...new Set(tasks.map(t => t.subject))].sort();
+      const previous = $('filter').value;
+
+      $('filter').innerHTML =
+        '<option value="">Semua mata kuliah</option>' +
+        subjects.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+      $('filter').value = subjects.includes(previous) ? previous : '';
+
+      $('total').textContent = tasks.length;
+      $('subjects').textContent = subjects.length;
+      $('size').textContent = fmtSize(tasks.reduce((sum, t) => sum + t.file.size, 0));
+
+      render();
+    }
+
+    function render() {
+      const q = $('search').value.toLowerCase();
+      const subject = $('filter').value;
+
+      const list = tasks.filter(t => {
+        const text = [t.title, t.name, t.student, t.subject].join(' ').toLowerCase();
+        return (!q || text.includes(q)) && (!subject || t.subject === subject);
+      });
+
+      $('empty').style.display = list.length ? 'none' : 'block';
+
+      $('rows').innerHTML = list.map(t => `
+        <tr>
+          <td>
+            <div class="filename">${esc(t.title)}</div>
+            <div class="filesub">${esc(t.name)} · ${new Date(t.created).toLocaleDateString('id-ID')}</div>
+          </td>
+          <td><span class="tag">${esc(t.subject)}</span></td>
+          <td>${esc(t.student)}</td>
+          <td>${fmtSize(t.file.size)}</td>
+          <td>
+            <button class="download" data-action="download" data-id="${esc(t.id)}">↓ Download</button>
+            <button class="delete" data-action="delete" data-id="${esc(t.id)}">🗑 Hapus</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    // ========== Pemilihan file ==========
+    function setSelected(file) {
+      selected = file || null;
+      $('filelabel').textContent = selected ? selected.name : DEFAULT_LABEL;
+      if (selected && !$('title').value) {
+        $('title').value = stripExt(selected.name);
+      }
+    }
+
+    $('choose').onclick = () => $('file').click();
+
+    $('drop').onclick = e => {
+      if (e.target.tagName !== 'BUTTON') $('file').click();
+    };
+
+    $('file').onchange = e => setSelected(e.target.files[0]);
+
+    $('drop').ondragover = e => {
+      e.preventDefault();
+      $('drop').classList.add('drag');
+    };
+
+    $('drop').ondragleave = () => $('drop').classList.remove('drag');
+
+    $('drop').ondrop = e => {
+      e.preventDefault();
+      $('drop').classList.remove('drag');
+      setSelected(e.dataTransfer.files[0]);
+    };
+
+    // ========== Simpan ==========
+    $('send').onclick = async () => {
+      if (!selected) {
+        toast('Pilih file terlebih dahulu.');
+        return;
+      }
+
+      const item = {
+        id: crypto.randomUUID(),
+        title: $('title').value.trim() || selected.name,
+        name: selected.name,
+        student: $('student').value.trim() || 'Mahasiswa',
+        subject: $('subject').value.trim() || 'Umum',
+        file: selected,
+        created: Date.now()
+      };
+
+      try {
+        await request(store('readwrite').add(item));
+
+        setSelected(null);
+        $('file').value = '';
+        $('title').value = '';
+        $('student').value = '';
+        $('subject').value = '';
+
+        await refresh();
+        toast('Tugas berhasil disimpan di perangkat ini.');
+      } catch (e) {
+        toast('Gagal menyimpan file: ' + e.message);
+      }
+    };
+
+    // ========== Download & hapus ==========
+    function downloadFile(id) {
+      const t = tasks.find(x => x.id === id);
+      if (!t) return;
+
+      const url = URL.createObjectURL(t.file);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = t.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function deleteFile(id) {
+      const t = tasks.find(x => x.id === id);
+      if (!t) return;
+      if (!confirm(`Yakin ingin menghapus file "${t.name}"? File tidak dapat dikembalikan.`)) return;
+
+      await request(store('readwrite').delete(id));
+      await refresh();
+      toast('File berhasil dihapus.');
+    }
+
+    $('rows').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      if (btn.dataset.action === 'download') downloadFile(btn.dataset.id);
+      if (btn.dataset.action === 'delete') deleteFile(btn.dataset.id);
+    });
+
+    // ========== Pencarian & filter ==========
+    $('search').oninput = render;
+    $('filter').onchange = render;
+
+    // ========== Inisialisasi ==========
+    $('today').textContent = new Intl.DateTimeFormat('id-ID', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    }).format(new Date());
+
+    (async () => {
+      try {
+        db = await openDB();
+        await refresh();
+      } catch (e) {
+        toast('Browser tidak mendukung penyimpanan file lokal.');
+      }
+    })();
+  </script>
+</body>
+</html>
